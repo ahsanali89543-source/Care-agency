@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Newsreader', ui-serif, Georgia, serif;
+
+    --color-brand: #0242a8;
+    --color-brand-dark: #013282;
+    --color-teal: #09a3ab;
+    --color-sea: #067a80;
+    --color-sea-dark: #04595e;
+    --color-accent: #fa711b;
+    --color-accent-dark: #e05c0a;
+    --color-sun: #d9540a;
+    --color-gold: #ffa66b;
+        /* Background tints derived from the logo colours */
+    --color-tint-blue: #e6eefb;     /* light blue */
+    --color-tint-teal: #e3f5f6;     /* light teal */
+    --color-tint-orange: #fff1e8;   /* light orange / peach */
+    --color-cream: #fafcff;         /* near-white with a blue hint */
+
+    --color-ink: #0a1f44;
+    --color-mist: #eef5fb;
+}
+
+@layer base {
+    html { scroll-behavior: smooth; }
+    body { @apply font-sans text-ink antialiased; }
+    h1, h2, h3 { @apply text-brand; }
+    .bg-ink h1, .bg-ink h2, .bg-ink h3 { @apply text-white; }
+    :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+}
+
+@layer components {
+    .btn {
+        @apply inline-block rounded-md bg-accent px-6 py-3 text-center font-bold text-ink
+               transition hover:bg-accent-dark motion-reduce:transition-none;
+    }
+    .btn-dark {
+        @apply inline-block rounded-md bg-brand px-6 py-3 text-center font-bold text-white
+               transition hover:bg-brand-dark motion-reduce:transition-none;
+    }
+    .label { @apply mb-1 block text-sm font-semibold text-ink; }
+    .field {
+        @apply w-full rounded-md border border-ink/30 bg-white px-3 py-2.5 text-ink
+               placeholder:text-ink/40 focus:border-teal focus:ring-2 focus:ring-teal/40 focus:outline-none;
+    }
+}
